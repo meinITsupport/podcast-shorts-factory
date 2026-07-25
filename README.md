@@ -104,7 +104,25 @@ scout          Refresh current trends
 skills         List installed skills and which agent uses each
 auto <url>     The whole pipeline in one command
 daily          Fully unattended: trends, newest video, clips, edit, post
+doctor         Check runtime, credentials and portal readiness
+portal         Start the local web portal (add --lan for LAN access)
 ```
+
+## Local web portal
+
+The responsive German control portal manages sources, production runs, clips,
+the publishing queue, analytics and configuration while keeping the CLI fully
+available.
+
+```bash
+./factory.sh portal              # this computer only
+./factory.sh portal --lan        # trusted local network
+```
+
+Open `http://127.0.0.1:8787` and create the single administrator account on
+first use. The LAN mode uses HTTP and must never be exposed directly to the
+internet. Use the global publishing pause in the header whenever uploads or
+scheduling should stop while rendering continues.
 
 ---
 

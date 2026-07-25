@@ -18,6 +18,8 @@ Commands:
   daily          Unattended: scout + newest video from scheduler.source_url + auto --yes
   produce        Make the day's clips into the post queue (no posting)
   post-next      Post the single best queued clip (for staggered 3x/day posting)
+  doctor         Check local runtime, credentials, and portal prerequisites
+  portal         Start the local control portal (127.0.0.1:8787)
 """
 from __future__ import annotations
 
@@ -293,6 +295,21 @@ def main(argv: list[str]):
                               "The queue is empty — did the 6AM produce run fail?")
     elif cmd == "schedule-day":
         uploader.schedule_day()
+    elif cmd == "doctor":
+        from factory.portal import doctor_checks
+        table = Table("Prüfung", "Status", "Details")
+        for check in doctor_checks():
+            table.add_row(check["name"],
+                          "[green]bereit[/]" if check["ok"] else "[yellow]prüfen[/]",
+                          check["detail"])
+        console.print(table)
+    elif cmd == "portal":
+        import uvicorn
+        host = "0.0.0.0" if "--lan" in rest else "127.0.0.1"
+        console.print(f"[green]Portal:[/] http://{host}:8787")
+        if host == "0.0.0.0":
+            console.print("[yellow]Nur in einem vertrauenswürdigen LAN verwenden.[/]")
+        uvicorn.run("factory.portal:app", host=host, port=8787)
     else:
         console.print(f"[red]unknown command:[/] {cmd}")
         console.print(__doc__)

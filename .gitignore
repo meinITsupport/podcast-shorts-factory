@@ -29,7 +29,12 @@ build/
 .next/
 .cache/
 coverage/
+.pytest_cache/
+*.tsbuildinfo
 graphify-out/
+portal/node_modules/
+portal/dist/
+config.yaml.bak
 .env.*
 !.env.example
 *.log

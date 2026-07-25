@@ -17,3 +17,8 @@ google-auth-oauthlib>=1.2.0
 google-auth-httplib2>=0.2.0
 edge-tts
 scenedetect>=0.6,<0.7              # scene-aware cut placement; 0.7 force-installs opencv-python 5 (breaks cv2.CascadeClassifier fallback)
+
+# Local LAN control portal
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+argon2-cffi>=23.1,<26
